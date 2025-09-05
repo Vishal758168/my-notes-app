@@ -9,12 +9,12 @@ pipeline{
             clone("https://github.com/elite-SR/my-notes-app.git","main")
             }
         }
-        stage("Code Build"){
+        stage("Code_Build"){
             steps{
             dockerbuild("notes-app","latest")
             }
         }
-        stage("Push to DockerHub"){
+        stage("Push_to_DockerHub"){
             steps{
                 dockerpush("dockerHubCreds","notes-app","latest")
             }
